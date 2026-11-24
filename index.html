@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erasmus Arrival Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Black top bar -->
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </span>
+      <span class="brand-text">ERASMUS <em>arrival</em> GUIDE</span>
+    </a>
+  </header>
+
+  <!-- Blue title banner -->
+  <section class="banner">
+    <svg class="globe" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" fill="#fff"/>
+      <path fill="#3f86b8" d="M14 11c4 1 6 4 5 7s-5 3-6 6 2 6 0 8-6-2-8-6c1-7 5-12 9-15zm16 2c5 1 10 6 12 12-2 1-5 0-6 2s1 5-1 8-5 4-7 2 0-5-2-7-6-1-6-4 3-4 5-6 3-6 5-7z"/>
+    </svg>
+    <h1>Arrival Guide</h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="active" data-lang="en">EN</button><span>/</span><button data-lang="pt">PT</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <nav class="side-nav">
+        <a href="#first-days">Your First Days</a>
+        <a href="#paperwork">Paperwork &amp; Admin</a>
+        <a href="#getting-around">Getting Around</a>
+        <a href="#student-life">Student Life</a>
+        <a href="#faq">FAQ &amp; Contacts</a>
+        <a href="#links">Links</a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content">
+
+      <section id="first-days" class="block">
+        <div class="text">
+          <h2>Your First Days</h2>
+          <p>Welcome to Madeira! This section will walk you through everything that matters in your first few days — from getting your keys to finding your way around campus.</p>
+          <p>Placeholder text — the real content follows.</p>
+        </div>
+        <div class="img-box">Image</div>
+      </section>
+
+      <section id="paperwork" class="block">
+        <div class="text">
+          <h2>Paperwork &amp; Admin</h2>
+          <ol class="steps">
+            <li>Register at the International Office <a href="#">More info</a></li>
+            <li>Sign your Learning Agreement <a href="#">Form</a></li>
+            <li>Get your student card <a href="#">How to</a></li>
+            <li>Apply for your NIF (tax number) <a href="#">Guide</a></li>
+            <li>Check your health insurance <a href="#">EHIC</a></li>
+          </ol>
+        </div>
+        <div class="img-box">Image</div>
+      </section>
+
+      <section id="getting-around" class="block">
+        <div class="text">
+          <h2>Getting Around</h2>
+          <p>Placeholder text — buses, airport transfer and walking routes.</p>
+        </div>
+        <div class="img-box">Image</div>
+      </section>
+
+      <section id="student-life" class="block">
+        <div class="text">
+          <h2>Student Life</h2>
+          <p>Placeholder text — ESN events, sports, food and the best places on the island.</p>
+        </div>
+        <div class="img-box">Image</div>
+      </section>
+
+      <section id="faq" class="block">
+        <div class="text">
+          <h2>FAQ &amp; Contacts</h2>
+          <p>Placeholder text — frequently asked questions and who to contact.</p>
+        </div>
+      </section>
+
+      <section id="links" class="block">
+        <div class="text">
+          <h2>Links</h2>
+          <p>Placeholder text — useful links.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div>
+        <h3>Contacts</h3>
+        <p>International Office</p>
+        <p>Campus da Penteada</p>
+        <p>Funchal, Madeira</p>
+      </div>
+      <div>
+        <h3>Guide</h3>
+        <a href="#first-days">Your First Days</a>
+        <a href="#paperwork">Paperwork &amp; Admin</a>
+        <a href="#getting-around">Getting Around</a>
+      </div>
+      <div>
+        <h3>More</h3>
+        <a href="#student-life">Student Life</a>
+        <a href="#faq">FAQ &amp; Contacts</a>
+        <a href="#links">Links</a>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="#">Student Services</a>
+        <a href="#">Academic Calendar</a>
+        <a href="#">Library</a>
+      </div>
+      <div>
+        <h3>Emergency</h3>
+        <a href="#">112 — Emergency</a>
+        <a href="#">Hospital</a>
+        <a href="#">Buddy Programme</a>
+      </div>
+    </div>
+    <div class="footer-bottom">Erasmus Arrival Guide</div>
+  </footer>
+
+  <script>
+    // Highlight the sidebar entry of the section currently in view
+    const links = [...document.querySelectorAll('.side-nav a')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    const setActive = () => {
+      const y = window.scrollY + 160;
+      let current = sections[0];
+      for (const s of sections) if (s.offsetTop <= y) current = s;
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        current = sections[sections.length - 1];
+      }
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+    };
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+
+    // Language toggle (UI only for now)
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.lang button').forEach(x => x.classList.toggle('active', x === b));
+    }));
+  </script>
+</body>
+</html>
