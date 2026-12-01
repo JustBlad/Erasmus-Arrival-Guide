@@ -6,162 +6,322 @@
   <title>Erasmus Arrival Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
-  <!-- Black top bar -->
   <header class="topbar">
-    <a href="#" class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </span>
-      <span class="brand-text">ERASMUS <em>arrival</em> GUIDE</span>
+    <div class="bar-left">
+      <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke-width="2"><circle cx="10" cy="9" r="7"/><path d="m15 14 6 8"/></svg>
+      </button>
+      <span class="lang">EN</span>
+    </div>
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 110 30" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 26 34 9l16 11L69 4l37 22" stroke-width="2"/><path d="M22 26c18-7 45-7 66 0" stroke-width="1.2"/>
+      </svg>
+      <span>ERASMUS Arrival Guide</span>
     </a>
+    <div class="bar-right">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke-width="1.5"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </div>
   </header>
 
-  <!-- Blue title banner -->
-  <section class="banner">
-    <svg class="globe" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="#fff"/>
-      <path fill="#3f86b8" d="M14 11c4 1 6 4 5 7s-5 3-6 6 2 6 0 8-6-2-8-6c1-7 5-12 9-15zm16 2c5 1 10 6 12 12-2 1-5 0-6 2s1 5-1 8-5 4-7 2 0-5-2-7-6-1-6-4 3-4 5-6 3-6 5-7z"/>
-    </svg>
-    <h1>Arrival Guide</h1>
-    <div class="lang" role="group" aria-label="Language">
-      <button class="active" data-lang="en">EN</button><span>/</span><button data-lang="pt">PT</button>
+  <div class="search" id="search" hidden>
+    <div class="search-inner">
+      <input type="search" id="searchInput" placeholder="Search this guide" aria-label="Search this guide">
+      <ul id="searchResults"></ul>
+      <p id="searchEmpty" role="status" hidden>No results. Try another word.</p>
     </div>
-  </section>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <button class="icon-btn" id="closeBtn" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" width="28" height="28" stroke-width="1.5"><path d="m4 4 16 16M20 4 4 20"/></svg>
+    </button>
+    <nav id="drawerNav" aria-label="Main menu"></nav>
+  </div>
+
+  <div class="banner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://www.uma.pt/en">UMa</a><span>/</span>Erasmus Arrival Guide
+    </nav>
+    <div class="banner-inner">
+      <svg class="globe" viewBox="0 0 164 164" aria-hidden="true">
+        <circle cx="86" cy="88" r="64" fill="none" stroke="#fff" stroke-width="2"/>
+        <g fill="#fff" fill-opacity=".75">
+          <path d="M33 55c8-13 20-22 35-27l11 3-4 8 9 4-7 8-10 2-4 8-9 3-3 8 8 5 3 7-8-3-8-9-6-11-9 1z"/>
+          <path d="m62 88 12-3 12 6 10 8-3 11-9 7-4 13-8 11-5-13-1-13-8-11z"/>
+          <path d="m101 34 10-5c12 5 22 14 29 26l-6 8-9-3-6 5-9-5-5-9 5-7z"/>
+          <path d="m112 73 13-4 14 4 8-3c3 11 3 23 0 34l-8 11-7 12-8-4-1-15-11-7-6-14z"/>
+          <path d="m83 26 8-1 2 6-7 3z"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round">
+          <path d="M33 52C32 15 73-8 101 24"/><path d="M30 60C1 72 0 103 28 112"/><path d="M69 126c20 18 46 10 58-15"/>
+        </g>
+        <g fill="#fff"><circle cx="33" cy="54" r="4"/><circle cx="101" cy="25" r="4"/><circle cx="28" cy="112" r="4"/><circle cx="127" cy="110" r="4"/></g>
+      </svg>
+      <h1>Erasmus Arrival Guide</h1>
+    </div>
+  </div>
 
   <div class="layout">
-    <!-- Sidebar navigation -->
-    <aside class="sidebar">
-      <nav class="side-nav">
-        <a href="#first-days">Your First Days</a>
-        <a href="#paperwork">Paperwork &amp; Admin</a>
-        <a href="#getting-around">Getting Around</a>
-        <a href="#student-life">Student Life</a>
-        <a href="#faq">FAQ &amp; Contacts</a>
-        <a href="#links">Links</a>
-      </nav>
-    </aside>
+    <nav class="side-nav" id="sideNav" aria-label="Guide sections">
+      <a href="#registration">Getting Started: Registration</a>
+      <a href="#bus-pass">Bus Pass, Tax Number &amp; Student Card</a>
+      <a href="#platforms">University Platforms &amp; Student Access</a>
+      <a href="#calendar">Academic Calendar</a>
+      <a href="#documents">Documents</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact Person</a>
+      <a href="#students">Connect with Other Erasmus Students</a>
+    </nav>
 
-    <!-- Main content -->
     <main class="content">
 
-      <section id="first-days" class="block">
-        <div class="text">
-          <h2>Your First Days</h2>
-          <p>Welcome to Madeira! This section will walk you through everything that matters in your first few days — from getting your keys to finding your way around campus.</p>
-          <p>Placeholder text — the real content follows.</p>
-        </div>
-        <div class="img-box">Image</div>
+      <section id="registration">
+        <h2>Getting Started at UMa: Registration – Step-by-Step Guide</h2>
+        <p>Follow these steps to complete your registration at the University of Madeira:</p>
+
+        <h3>1. Check Your Timetable and Attend Your Classes</h3>
+        <ul>
+          <li>You can find your timetable on the <a href="https://uma.pt/horarios/?v=&amp;v=2">UMa Timetable website</a>.</li>
+          <li>Attend the classes you have selected.</li>
+          <li>Meet your professors and make sure that the courses and timetable are suitable for you.</li>
+        </ul>
+
+        <h3>2. Make Changes to Your Learning Agreement (If Necessary)</h3>
+        <p>If you need to change your selected courses, follow these steps:</p>
+        <ul>
+          <li>Update your Learning Agreement with the necessary changes.</li>
+          <li>Send the updated document to your home university for approval and signature.</li>
+          <li>Once signed by your home university, send it to your UMa Course Directors for their approval and signatures.</li>
+        </ul>
+        <p>For this: Visit the <a href="https://www.uma.pt/en/oferta-formativa">UMa Bachelor's Degree Programmes page</a>, select your study programme and click on the Course Director's name. Their contact details are available in the top-right corner of the page.</p>
+
+        <h3>3. Complete and Submit the Registration Form</h3>
+        <p>Fill in the registration form (PDF) and submit it to:<br>
+          Email: <a href="mailto:jose.corte@staff.uma.pt">jose.corte@staff.uma.pt</a></p>
+        <p>You can also submit the completed form in person at the Erasmus Office.<br>
+          Office location: Floor 0 – <span class="pending">exact office location to be confirmed.</span></p>
+
+        <h3>4. Receive Your Student Number</h3>
+        <p>After submitting your registration form, you will receive an email containing your UMa student number. Keep this number safe, as you will need it to access university services and platforms.</p>
+
+        <h3>5. Receive Your Certificate of Arrival</h3>
+        <p>After completing the registration process, you will receive your Certificate of Arrival. Keep this document, as you may need to send it to your home university to confirm the beginning of your Erasmus mobility.</p>
       </section>
 
-      <section id="paperwork" class="block">
-        <div class="text">
-          <h2>Paperwork &amp; Admin</h2>
-          <ol class="steps">
-            <li>Register at the International Office <a href="#">More info</a></li>
-            <li>Sign your Learning Agreement <a href="#">Form</a></li>
-            <li>Get your student card <a href="#">How to</a></li>
-            <li>Apply for your NIF (tax number) <a href="#">Guide</a></li>
-            <li>Check your health insurance <a href="#">EHIC</a></li>
-          </ol>
-        </div>
-        <div class="img-box">Image</div>
+      <section id="bus-pass">
+        <h2>Bus Pass, Tax Number &amp; Student Card</h2>
+        <p>How to Get Your Student Bus Pass:</p>
+
+        <h3>1. Get Your Portuguese Tax Number (NIF)</h3>
+        <p>The NIF (Número de Identificação Fiscal) is your Portuguese tax identification number. You may need it for certain administrative procedures in Portugal, including applying for a student transport pass.</p>
+        <p>To obtain your NIF, you need to request it from the Portuguese Tax Authority (Finanças). For example, you can visit this office to apply for your NIF: <a href="https://maps.app.goo.gl/uifYdsjuUnY24mj7A?g_st=ic">Finanças Office – Madeira</a>.</p>
+
+        <h3>2. Apply for Your Student Bus Pass</h3>
+        <p>Once you have your NIF, you can start the process of applying for a student bus pass. Visit the <a href="https://siga.madeira.gov.pt">SIGA Madeira website</a> to find all the information about the requirements and documents needed to apply for your GIRO Card.</p>
       </section>
 
-      <section id="getting-around" class="block">
-        <div class="text">
-          <h2>Getting Around</h2>
-          <p>Placeholder text — buses, airport transfer and walking routes.</p>
-        </div>
-        <div class="img-box">Image</div>
+      <section id="platforms">
+        <h2>University Platforms &amp; Student Access</h2>
+        <p>During your semester at the University of Madeira, you will need to use several online platforms to access course materials, university information and your student email. You can access these platforms after completing your registration and receiving your UMa Student Number.</p>
+
+        <h3>Platforms You Will Need</h3>
+        <p><a href="https://moodle.uma.pt">Moodle – Online Learning Platform</a><br>
+          Access your courses, study materials, assignments and other information shared by your professors.</p>
+        <p><a href="https://infoalunos.uma.pt/modulos/entrada/infoalunos_form_login.php">InfoAlunos – Student Information System</a><br>
+          Check your personal student information, academic records, course registration and other university-related details.</p>
+        <p><a href="https://outlook.cloud.microsoft/mail/">Outlook – University Email</a><br>
+          Access your official UMa student email account. Important university announcements and messages from professors may be sent to this address.</p>
+        <p><strong>Important:</strong> Check your university email regularly throughout the semester so you don't miss important information or updates.</p>
+
+        <h3>Activate Your Student Account</h3>
+        <p>To access the university platforms:</p>
+        <ol>
+          <li>Use your UMa Student Number as your login username.</li>
+          <li>Add <strong>@student.uma.pt</strong> to your student number when required.</li>
+          <li>Follow the account activation instructions to create your password.</li>
+        </ol>
+        <p>Once your account is activated, you can use the same login details to access the university platforms.</p>
       </section>
 
-      <section id="student-life" class="block">
-        <div class="text">
-          <h2>Student Life</h2>
-          <p>Placeholder text — ESN events, sports, food and the best places on the island.</p>
-        </div>
-        <div class="img-box">Image</div>
+      <section id="calendar">
+        <h2>Academic Calendar</h2>
+        <p>Want to plan your semester ahead?</p>
+        <p>Visit the <a href="https://www.uma.pt/horarios-calendarios/">UMa Academic Calendar</a> to check the university's annual academic schedule.</p>
       </section>
 
-      <section id="faq" class="block">
-        <div class="text">
-          <h2>FAQ &amp; Contacts</h2>
-          <p>Placeholder text — frequently asked questions and who to contact.</p>
-        </div>
+      <section id="documents">
+        <h2>Documents</h2>
+        <dl class="docs">
+          <dt>Registration Form (PDF)</dt>
+          <!-- When the file is available: add it to this folder and replace the note below with a link. -->
+          <dd>Complete this form to register at UMa. <span class="pending">The download will be added soon.</span></dd>
+          <dt>Learning Agreement</dt>
+          <dd>If you change your courses, it must be signed by your home university first and then by your UMa Course Directors. <a href="#registration">See step 2</a></dd>
+          <dt>Certificate of Arrival</dt>
+          <dd>You receive it after completing your registration. Your home university may ask for it.</dd>
+          <dt>Student Bus Pass (GIRO Card)</dt>
+          <dd>You can find the required documents on the <a href="https://siga.madeira.gov.pt">SIGA Madeira website</a>.</dd>
+        </dl>
       </section>
 
-      <section id="links" class="block">
-        <div class="text">
-          <h2>Links</h2>
-          <p>Placeholder text — useful links.</p>
-        </div>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Where can I find my timetable?</summary>
+          <p>On the <a href="https://uma.pt/horarios/?v=&amp;v=2">UMa Timetable website</a>.</p>
+        </details>
+        <details>
+          <summary>Can I change my courses after I arrive?</summary>
+          <p>Yes. Update your Learning Agreement and have it signed by your home university. Then send it to your UMa Course Directors for their approval and signatures.</p>
+        </details>
+        <details>
+          <summary>Where do I submit my registration form?</summary>
+          <p>Send it to <a href="mailto:jose.corte@staff.uma.pt">jose.corte@staff.uma.pt</a> or hand it in at the Erasmus Office.</p>
+        </details>
+        <details>
+          <summary>When do I get my student number?</summary>
+          <p>You will receive it by email after submitting your registration form.</p>
+        </details>
+        <details>
+          <summary>How do I log in to the university platforms?</summary>
+          <p>Use your UMa Student Number as your username and add @student.uma.pt when required. You create your password when you activate your account.</p>
+        </details>
+        <details>
+          <summary>What do I need before applying for a student bus pass?</summary>
+          <p>Get your Portuguese tax number (NIF) first. The other requirements for the GIRO Card are listed on the <a href="https://siga.madeira.gov.pt">SIGA Madeira website</a>.</p>
+        </details>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Person</h2>
+        <p>If you have any questions or need help during your Erasmus stay, you can contact:</p>
+        <p>Email: <a href="mailto:jose.corte@staff.uma.pt">jose.corte@staff.uma.pt</a><br>
+          Office: Floor 0 – <span class="pending">exact office location to be confirmed.</span></p>
+      </section>
+
+      <section id="students">
+        <h2>Connect with Other Erasmus Students</h2>
+        <p>Are you an Erasmus student at UMa for the 2026/2027 academic year?</p>
+        <p>Join our WhatsApp group to connect with other incoming Erasmus students, ask questions, share useful information and stay in touch throughout your stay in Madeira.</p>
+        <p><a href="https://chat.whatsapp.com/KI5n8gwrVB6FKiFFJjWk8G?s=cl&amp;p=a&amp;ilr=1">Join the WhatsApp Group</a></p>
       </section>
 
     </main>
   </div>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-cols">
       <div>
-        <h3>Contacts</h3>
-        <p>International Office</p>
-        <p>Campus da Penteada</p>
-        <p>Funchal, Madeira</p>
+        <h2>Contact</h2>
+        <p>Erasmus Office, Floor 0</p>
+        <a href="mailto:jose.corte@staff.uma.pt">jose.corte@staff.uma.pt</a>
       </div>
       <div>
-        <h3>Guide</h3>
-        <a href="#first-days">Your First Days</a>
-        <a href="#paperwork">Paperwork &amp; Admin</a>
-        <a href="#getting-around">Getting Around</a>
+        <h2>Guide</h2>
+        <a href="#registration">Registration</a>
+        <a href="#bus-pass">Bus Pass &amp; Tax Number</a>
+        <a href="#documents">Documents</a>
+        <a href="#faq">FAQ</a>
       </div>
       <div>
-        <h3>More</h3>
-        <a href="#student-life">Student Life</a>
-        <a href="#faq">FAQ &amp; Contacts</a>
-        <a href="#links">Links</a>
+        <h2>Platforms</h2>
+        <a href="https://moodle.uma.pt">Moodle</a>
+        <a href="https://infoalunos.uma.pt/modulos/entrada/infoalunos_form_login.php">InfoAlunos</a>
+        <a href="https://outlook.cloud.microsoft/mail/">Outlook</a>
       </div>
       <div>
-        <h3>Services</h3>
-        <a href="#">Student Services</a>
-        <a href="#">Academic Calendar</a>
-        <a href="#">Library</a>
-      </div>
-      <div>
-        <h3>Emergency</h3>
-        <a href="#">112 — Emergency</a>
-        <a href="#">Hospital</a>
-        <a href="#">Buddy Programme</a>
+        <h2>Links</h2>
+        <a href="https://uma.pt/horarios/?v=&amp;v=2">Timetable</a>
+        <a href="https://www.uma.pt/horarios-calendarios/">Academic Calendar</a>
+        <a href="https://www.uma.pt/en/oferta-formativa">Degree Programmes</a>
+        <a href="https://siga.madeira.gov.pt">SIGA Madeira</a>
       </div>
     </div>
     <div class="footer-bottom">Erasmus Arrival Guide</div>
   </footer>
 
   <script>
-    // Highlight the sidebar entry of the section currently in view
-    const links = [...document.querySelectorAll('.side-nav a')];
-    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    const $ = (id) => document.getElementById(id);
+    const links = [...document.querySelectorAll('#sideNav a')];
+    const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+
+    // Highlight the section being read. A clicked entry stays highlighted until the
+    // user scrolls, because short sections at the end cannot reach the top of the page.
+    let clicked = null;
     const setActive = () => {
-      const y = window.scrollY + 160;
+      const line = document.querySelector('.topbar').offsetHeight + 60;
       let current = sections[0];
-      for (const s of sections) if (s.offsetTop <= y) current = s;
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
-        current = sections[sections.length - 1];
-      }
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+      for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+      if (clicked) current = clicked;
+      links.forEach((a, i) => {
+        a.classList.toggle('active', sections[i] === current);
+        if (sections[i] === current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
     };
+    const release = () => { clicked = null; };
+    ['wheel', 'touchmove', 'keydown'].forEach((e) => window.addEventListener(e, release, { passive: true }));
     window.addEventListener('scroll', setActive, { passive: true });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      clicked = sections.find((s) => '#' + s.id === a.getAttribute('href')) || null;
+      setActive();
+    });
     setActive();
 
-    // Language toggle (UI only for now)
-    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.lang button').forEach(x => x.classList.toggle('active', x === b));
-    }));
+    // Slide-in menu
+    links.forEach((a) => {
+      const copy = document.createElement('a');
+      copy.href = a.getAttribute('href');
+      copy.textContent = a.textContent;
+      $('drawerNav').append(copy);
+    });
+    const toggleMenu = (open) => {
+      $('drawer').classList.toggle('open', open);
+      $('menuBtn').setAttribute('aria-expanded', String(open));
+      (open ? $('closeBtn') : $('menuBtn')).focus({ preventScroll: true });
+    };
+    $('menuBtn').addEventListener('click', () => { toggleSearch(false); toggleMenu(true); });
+    $('closeBtn').addEventListener('click', () => toggleMenu(false));
+    $('drawerNav').addEventListener('click', (e) => { if (e.target.closest('a')) toggleMenu(false); });
+
+    // Search through the sections of this page
+    const toggleSearch = (open) => {
+      $('search').hidden = !open;
+      $('searchBtn').setAttribute('aria-expanded', String(open));
+      if (open) $('searchInput').focus();
+    };
+    $('searchBtn').addEventListener('click', () => toggleSearch($('search').hidden));
+    $('searchInput').addEventListener('input', () => {
+      const query = $('searchInput').value.trim().toLowerCase();
+      const hits = query ? links.filter((a, i) => sections[i].textContent.toLowerCase().includes(query)) : [];
+      $('searchResults').replaceChildren(...hits.map((a) => {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = a.getAttribute('href');
+        link.textContent = a.textContent;
+        li.append(link);
+        return li;
+      }));
+      $('searchEmpty').hidden = !query || hits.length > 0;
+    });
+    $('searchResults').addEventListener('click', (e) => { if (e.target.closest('a')) toggleSearch(false); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if ($('drawer').classList.contains('open')) toggleMenu(false);
+      if (!$('search').hidden) { toggleSearch(false); $('searchBtn').focus(); }
+    });
   </script>
 </body>
 </html>
