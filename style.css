@@ -20,7 +20,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-height) + 28p
 body {
   font: 400 16px/1.5 "Montserrat", sans-serif;
   color: var(--text);
-  background: var(--page);
+  background: var(--page) url("images/pattern-travel.svg") 0 0 / 600px;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -99,6 +99,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Blue banner ---------- */
 .banner {
+  position: relative;
   height: 220px;
   color: #fff;
   /* Fine woven texture on the flat blue */
@@ -127,6 +128,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Page layout ---------- */
 .layout {
+  position: relative;
+  z-index: 1;
   width: min(1200px, 100%);
   margin: 0 auto;
   padding: 50px 0 100px 11px;
@@ -165,7 +168,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .content li { padding-left: 4px; }
 .content a { color: var(--link); overflow-wrap: anywhere; }
 .content a:hover { text-decoration: underline; }
-.content .pending { color: #686868; font-style: italic; }
+.content .pending, .card .pending { color: #686868; font-style: italic; }
 
 .docs { border-top: 1px solid #d5d5d5; }
 .content .docs dt { padding-top: 18px; font: 600 16px/1.5 "Montserrat", sans-serif; color: var(--heading); }
@@ -187,6 +190,45 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .content summary::after { content: "+"; font-size: 22px; line-height: 24px; font-weight: 400; }
 .content details[open] summary::after { content: "\2212"; }
 .content summary:hover { color: var(--active); }
+
+/* ---------- Wave under the banner ---------- */
+.banner-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 36px; }
+
+/* ---------- Background pattern ---------- */
+/* Fades in below the banner and stays very light behind the text */
+.banner::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(var(--page), transparent);
+  pointer-events: none;
+}
+.content { background: rgba(254, 254, 254, 0.78); box-shadow: 0 0 24px 24px rgba(254, 254, 254, 0.78); }
+
+/* ---------- Cards beside the text ---------- */
+.side-cards { display: grid; gap: 32px; align-items: start; }
+.card {
+  overflow: hidden;
+  background: var(--page);
+  border-radius: 14px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.card-body { padding: 18px 20px 16px; font: 400 15px/1.55 "PT Sans", sans-serif; }
+.card h2 { margin-bottom: 10px; font: 700 18px/1.3 "Montserrat", sans-serif; color: var(--heading); }
+.card ul { margin: 0 0 14px 18px; }
+.card li { margin-bottom: 6px; }
+.card li::marker { color: var(--banner); }
+.card .card-photo { margin-bottom: 14px; border-radius: 8px; }
+.card a { color: var(--link); }
+.card a:hover { text-decoration: underline; }
+.card-contact { margin-bottom: 8px; }
+.card-link { display: block; padding: 5px 0; font: 600 14px/1.4 "Montserrat", sans-serif; }
+.credit { margin-top: 10px; font-size: 11px; line-height: 1.45; color: #686868; }
+.credit a { color: inherit; text-decoration: underline; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--footer); color: #fff; }
@@ -211,6 +253,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer-cols a:hover { color: #fff; }
 .footer-bottom { padding: 16px 15px; background: var(--bar); text-align: center; font-size: 12px; line-height: 20px; }
 
+/* ---------- Where the cards go ---------- */
+/* Very wide: in the free margin, so menu and text keep their place */
+@media (min-width: 1800px) {
+  .side-cards { position: absolute; top: 50px; left: calc(100% + 28px); width: 250px; }
+}
+/* Laptop: third column */
+@media (min-width: 1280px) and (max-width: 1799px) {
+  .layout {
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+    grid-template-columns: 280px minmax(0, 718px) 240px;
+    gap: 48px;
+    justify-content: center;
+  }
+  .side-nav { padding-left: 30px; }
+}
+/* Smaller: below the text */
+@media (max-width: 1279px) {
+  .side-cards { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+}
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1230px) {
   .banner-inner { padding-left: 24px; }
@@ -225,7 +289,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .brand svg { width: 90px; height: 24px; }
   .brand span { font-size: 12px; }
   .drawer .icon-btn { top: 15px; right: 8px; }
-  .banner { height: auto; padding-bottom: 16px; }
+  .banner { height: auto; padding-bottom: 34px; }
+  .banner-wave { height: 22px; }
+  .side-cards { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .banner-inner { padding-top: 8px; }
 
   .banner-inner { padding-right: 16px; }
